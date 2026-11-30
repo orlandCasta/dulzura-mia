@@ -1,0 +1,138 @@
+---
+import { gruposEnPagina } from '../data/preguntas';
+import { negocio, enlaceWhatsApp } from '../data/negocio';
+import Icono from './Icono.astro';
+
+const enlaceDuda = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! Tengo una duda: `);
+---
+
+<section id="preguntas" class="contenedor seccion">
+  <div class="lado">
+    <h2 class="titulo-seccion">Preguntas frecuentes</h2>
+    <p>¿No encuentras tu duda?</p>
+    <a class="btn btn-contorno btn-chico" href={enlaceDuda} target="_blank" rel="noopener">
+      <Icono nombre="chat" tamano={18} />
+      Pregúntanos por WhatsApp
+    </a>
+  </div>
+
+  <div class="grupos">
+    {
+      gruposEnPagina.map((g, gi) => (
+        <div class="grupo">
+          <h3 class="etiqueta">{g.tema}</h3>
+          {g.preguntas.map((p, pi) => (
+            <details open={gi === 0 && pi === 0}>
+              <summary>
+                {p.pregunta}
+                <span class="mas" aria-hidden="true" />
+              </summary>
+              <p>{p.respuesta}</p>
+            </details>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+  }
+
+  .lado {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .lado p {
+    margin-top: 6px;
+    font-size: 18px;
+    color: var(--tinta-suave);
+  }
+
+  .grupos {
+    flex: 999 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .grupo h3 {
+    font-family: var(--font-texto);
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  details {
+    border-radius: var(--r-md);
+    background: var(--bloque);
+  }
+
+  summary {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 12px 22px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mas {
+    position: relative;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-pill);
+    background: var(--blanco);
+  }
+
+  .mas::before,
+  .mas::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--tinta);
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s;
+  }
+
+  .mas::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  details[open] .mas::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  details p {
+    padding: 0 22px 20px;
+    color: var(--tinta-suave);
+  }
+</style>

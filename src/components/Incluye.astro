@@ -1,0 +1,105 @@
+---
+import { incluye } from '../data/contenido';
+import { negocio } from '../data/negocio';
+import Icono from './Icono.astro';
+---
+
+<section id="incluye" class="contenedor seccion" aria-labelledby="titulo-incluye">
+  <div class="fila">
+    <div class="destacado">
+      <h2 id="titulo-incluye" class="titulo-seccion">Nosotros servimos. Tú disfrutas tu fiesta.</h2>
+      <div class="abajo">
+        <p>Todo esto va incluido en tu renta.</p>
+        <p class="horas">
+          <Icono nombre="reloj" tamano={20} />
+          <span>El operador y las máquinas se quedan <strong>máximo {negocio.horasServicio} horas</strong> en tu evento.</span>
+        </p>
+      </div>
+    </div>
+    <ul class="tarjetas">
+      {
+        incluye.map((i) => (
+          <li>
+            <strong>{i.titulo}</strong>
+            <p>{i.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .destacado {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    padding: clamp(28px, 4vw, 40px);
+    border-radius: var(--r-lg);
+    background: var(--rosa);
+  }
+
+  .destacado p {
+    font-size: 19px;
+  }
+
+  .abajo {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .destacado .horas {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: var(--blanco);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .horas :global(svg) {
+    flex: none;
+    margin-top: 1px;
+  }
+
+  .horas strong {
+    font-size: inherit;
+  }
+
+  .tarjetas {
+    flex: 1 1 320px;
+    min-width: 0;
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .tarjetas li {
+    padding: 28px;
+    border-radius: var(--r-lg);
+    background: var(--bloque);
+  }
+
+  strong {
+    font-size: 20px;
+  }
+
+  .tarjetas p {
+    margin-top: 6px;
+    color: var(--tinta-suave);
+  }
+</style>

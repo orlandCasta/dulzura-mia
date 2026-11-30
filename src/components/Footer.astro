@@ -1,0 +1,109 @@
+---
+import { negocio, enlaceWhatsApp } from '../data/negocio';
+
+const anio = new Date().getFullYear();
+const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
+---
+
+<footer class="footer">
+  <div class="contenedor">
+    <div class="fila">
+      <span class="marca">{negocio.marca}</span>
+      <div class="columnas">
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li>
+              WhatsApp:{' '}
+              <a href={enlaceContacto} target="_blank" rel="noopener">
+                {negocio.whatsappVisible}
+              </a>
+            </li>
+            <li>{negocio.horarioAtencion}</li>
+            <li>Servicio en {negocio.zona}</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Síguenos</h2>
+          <ul>
+            {
+              negocio.redes.map((r) => (
+                <li>
+                  {r.url ? (
+                    <a href={r.url} target="_blank" rel="noopener">
+                      {r.nombre}
+                    </a>
+                  ) : (
+                    <span>
+                      {r.nombre}: {r.usuario}
+                    </span>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="legal">
+      {`© ${anio} ${negocio.nombre}.`} Aviso de privacidad y términos de renta: [PENDIENTE].
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--rosa-claro);
+    padding: 64px 0 128px;
+  }
+
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 56px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .marca {
+    font-family: var(--font-titulo);
+    font-weight: 700;
+    font-size: clamp(56px, 9vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+  }
+
+  .columnas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 56px;
+  }
+
+  h2 {
+    margin-bottom: 8px;
+    font-family: var(--font-texto);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+
+  a {
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
+  .legal {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(29 26 27 / 0.12);
+    font-size: 14px;
+    color: var(--tinta-suave);
+  }
+</style>

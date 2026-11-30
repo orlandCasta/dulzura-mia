@@ -1,0 +1,35 @@
+---
+import { eventos } from '../data/contenido';
+
+const tonos = ['var(--tono-palomitas)', 'var(--tono-algodon)', 'var(--tono-helado)', 'var(--bloque)'];
+---
+
+<section class="contenedor seccion" aria-labelledby="titulo-eventos">
+  <div class="entrada">
+    <h2 id="titulo-eventos" class="titulo-seccion">Para todo tipo de evento</h2>
+    <p>Desde una fiesta en casa hasta un evento para cientos de invitados.</p>
+  </div>
+  <ul>
+    {eventos.map((e, i) => <li style={`--fondo: ${tonos[i % tonos.length]}`}>{e}</li>)}
+  </ul>
+</section>
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  li {
+    padding: 14px 24px;
+    border-radius: var(--r-pill);
+    background: var(--fondo);
+    font-family: var(--font-titulo);
+    font-size: clamp(19px, 2.2vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+</style>

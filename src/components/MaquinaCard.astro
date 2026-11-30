@@ -1,0 +1,162 @@
+---
+import type { Maquina } from '../data/maquinas';
+import { formatoPrecio } from '../data/negocio';
+import Ilustracion from './ilustraciones/Ilustracion.astro';
+import Icono from './Icono.astro';
+
+interface Props {
+  maquina: Maquina;
+}
+
+const { maquina } = Astro.props;
+const { id, nombre, tono, descripcion, sabores, incluye, precioDesde, rendimiento } = maquina;
+---
+
+<article class="maquina" data-maquina={id} style={`--tono: ${tono}`}>
+  <Ilustracion maquina={id} class="ilus" />
+
+  <div class="cabeza">
+    <h3>{nombre}</h3>
+    <p>{descripcion}</p>
+  </div>
+
+  <div class="bloque-info">
+    <span class="sr-only">Sabores:</span>
+    <ul class="sabores">
+      {sabores.map((s) => <li>{s}</li>)}
+    </ul>
+    <ul class="incluye" aria-label={`Qué incluye ${nombre}`}>
+      {
+        incluye.map((i) => (
+          <li>
+            <Icono nombre="check" tamano={18} />
+            {i}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <dl class="datos">
+    <div>
+      <dt>Salen aprox.</dt>
+      <dd>
+        <strong>{rendimiento.cantidad}</strong>
+        <span>{rendimiento.unidad}</span>
+      </dd>
+    </div>
+    <div>
+      <dt>Renta desde</dt>
+      <dd>
+        <strong>{formatoPrecio(precioDesde)}</strong>
+      </dd>
+    </div>
+  </dl>
+</article>
+
+<style>
+  .maquina {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    border-radius: var(--r-lg);
+    background: var(--tono);
+  }
+
+  .maquina :global(.ilus) {
+    width: 100%;
+    height: 210px;
+  }
+
+  @media (max-width: 520px) {
+    .maquina :global(.ilus) {
+      height: 150px;
+    }
+  }
+
+  h3 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .cabeza p {
+    margin-top: 4px;
+  }
+
+  .bloque-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sabores {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sabores li {
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.75);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .incluye {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+    font-size: 15px;
+  }
+
+  .incluye li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .datos {
+    margin: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .datos > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: var(--blanco);
+  }
+
+  dt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tinta-suave);
+  }
+
+  dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 6px;
+    font-size: 15px;
+  }
+
+  dd strong {
+    font-family: var(--font-titulo);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+</style>

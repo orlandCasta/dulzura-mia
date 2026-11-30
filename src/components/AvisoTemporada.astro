@@ -1,0 +1,55 @@
+---
+import { negocio } from '../data/negocio';
+import Icono from './Icono.astro';
+
+const { activo, texto, detalle, accion } = negocio.avisoTemporada;
+---
+
+{
+  activo && (
+    <aside class="aviso" aria-label="Aviso de temporada">
+      <div class="contenedor fila">
+        <p>
+          <strong>{texto}.</strong> <span class="detalle">{detalle}</span>
+        </p>
+        <a href="#cotizar">
+          {accion}
+          <Icono nombre="flecha" tamano={18} />
+        </a>
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  .aviso {
+    background: var(--rosa-claro);
+    font-size: 15px;
+  }
+
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-block: 6px;
+    text-align: center;
+  }
+
+  @media (max-width: 520px) {
+    .detalle {
+      display: none;
+    }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+</style>

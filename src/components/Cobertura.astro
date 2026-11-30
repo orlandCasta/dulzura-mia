@@ -1,0 +1,77 @@
+---
+import { cobertura } from '../data/contenido';
+import { negocio } from '../data/negocio';
+import Icono from './Icono.astro';
+---
+
+<section id="zona" class="contenedor seccion" aria-labelledby="titulo-zona">
+  <div class="panel">
+    <div class="texto">
+      <h2 id="titulo-zona" class="titulo-seccion">¿Llegamos a tu evento?</h2>
+      <p>Sin costo de traslado en estas zonas de {negocio.ciudad}:</p>
+    </div>
+    <div class="zonas">
+      <ul>
+        {
+          cobertura.sinCosto.map((z) => (
+            <li>
+              <Icono nombre="pin" tamano={18} />
+              {z}
+            </li>
+          ))
+        }
+      </ul>
+      <p>{cobertura.fueraDeZona}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 56px;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--r-xl);
+    background: var(--tono-helado);
+  }
+
+  .texto {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .texto p {
+    font-size: 18px;
+  }
+
+  .zonas {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: var(--r-pill);
+    background: var(--blanco);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+// Ilustraciones planas de las tres máquinas (portadas del boceto "C · Fresca").
+// Cuando haya fotos reales se pueden reemplazar en las tarjetas.
+import type { MaquinaId } from '../../data/maquinas';
+
+interface Props {
+  maquina: MaquinaId;
+  /** Texto alternativo. Vacío = decorativa. */
+  etiqueta?: string;
+  class?: string;
+}
+
+const { maquina, etiqueta = '', class: clase } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 200 240"
+  class={clase}
+  role={etiqueta ? 'img' : undefined}
+  aria-label={etiqueta || undefined}
+  aria-hidden={etiqueta ? undefined : 'true'}
+>
+  {
+    maquina === 'palomitas' && (
+      <g>
+        <g fill="#FFFFFF">
+          <circle cx="62" cy="92" r="26" />
+          <circle cx="138" cy="92" r="26" />
+          <circle cx="80" cy="64" r="26" />
+          <circle cx="122" cy="62" r="27" />
+          <circle cx="100" cy="42" r="22" />
+        </g>
+        <g fill="#FFD566">
+          <circle cx="100" cy="92" r="26" />
+          <circle cx="72" cy="78" r="11" />
+          <circle cx="128" cy="76" r="12" />
+          <circle cx="101" cy="52" r="10" />
+        </g>
+        <path d="M36 104H164L148 232H52Z" fill="#FFFFFF" />
+        <path d="M36 104H66L72 232H52ZM92 104H108L107 232H93ZM134 104H164L148 232H128Z" fill="#FF8FAB" />
+      </g>
+    )
+  }
+  {
+    maquina === 'algodon' && (
+      <g>
+        <path d="M92 130H108L103 236H97Z" fill="#FFFFFF" />
+        <g fill="#FF8FAB">
+          <circle cx="64" cy="108" r="40" />
+          <circle cx="136" cy="108" r="40" />
+          <circle cx="72" cy="68" r="36" />
+          <circle cx="130" cy="66" r="38" />
+          <circle cx="100" cy="46" r="36" />
+          <circle cx="100" cy="116" r="44" />
+        </g>
+        <g fill="#FFB3C6">
+          <circle cx="84" cy="58" r="22" />
+          <circle cx="122" cy="84" r="24" />
+          <circle cx="72" cy="98" r="18" />
+        </g>
+      </g>
+    )
+  }
+  {
+    maquina === 'helado' && (
+      <g>
+        <path d="M56 130H144L100 236Z" fill="#E8A951" />
+        <path d="M56 130H144L137 147H63Z" fill="#D18F35" />
+        <rect x="38" y="98" width="124" height="38" rx="19" fill="#FFFFFF" />
+        <rect x="52" y="66" width="96" height="38" rx="19" fill="#FFF3F6" />
+        <rect x="66" y="36" width="68" height="36" rx="18" fill="#FFFFFF" />
+        <path d="M82 42C82 24 104 22 102 4C118 12 120 30 116 42Z" fill="#FFF3F6" />
+      </g>
+    )
+  }
+</svg>

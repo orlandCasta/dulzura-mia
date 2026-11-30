@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Fuente de la imagen public/og.png (vista previa al compartir el enlace).
+     Para regenerarla: npm run og -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Bricolage'; font-weight: 200 800; src: url(../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 300 900; src: url(../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format('woff2'); }
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; background: #fff; color: #1d1a1b; font-family: 'Figtree', sans-serif; }
+.lienzo { box-sizing: border-box; width: 1200px; height: 630px; padding: 64px; display: grid; grid-template-columns: 1fr 470px; gap: 48px; align-items: stretch; }
+.texto { display: flex; flex-direction: column; justify-content: space-between; }
+.marca { font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 36px; letter-spacing: -0.02em; }
+h1 { margin: 0; font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 84px; line-height: 0.98; letter-spacing: -0.035em; }
+.pie { display: flex; flex-wrap: wrap; gap: 10px; }
+.pie span { padding: 10px 20px; border-radius: 999px; background: #ff8fab; font-size: 24px; font-weight: 700; }
+.pie span.gris { background: #f7f4f5; font-weight: 600; }
+.trio { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+.trio div { border-radius: 28px; display: grid; place-items: center; }
+.trio div:first-child { grid-row: span 2; }
+.trio div { overflow: hidden; }
+.trio svg { width: auto; height: auto; max-width: 78%; max-height: 78%; }
+.trio div:first-child svg { max-width: 82%; max-height: 62%; }
+</style>
+</head>
+<body>
+<div class="lienzo">
+  <div class="texto">
+    <span class="marca">dulzura mía</span>
+    <h1>Estaciones dulces para tus eventos</h1>
+    <div class="pie"><span>Operador incluido</span><span class="gris">Cotiza por WhatsApp</span></div>
+  </div>
+  <div class="trio">
+    <div style="background:#ffdfe7"><svg viewBox="0 0 200 240"><path d="M92 130H108L103 236H97Z" fill="#FFFFFF"/><g fill="#FF8FAB"><circle cx="64" cy="108" r="40"/><circle cx="136" cy="108" r="40"/><circle cx="72" cy="68" r="36"/><circle cx="130" cy="66" r="38"/><circle cx="100" cy="46" r="36"/><circle cx="100" cy="116" r="44"/></g><g fill="#FFB3C6"><circle cx="84" cy="58" r="22"/><circle cx="122" cy="84" r="24"/><circle cx="72" cy="98" r="18"/></g></svg></div>
+    <div style="background:#ffefc2"><svg viewBox="0 0 200 240"><g fill="#FFFFFF"><circle cx="62" cy="92" r="26"/><circle cx="138" cy="92" r="26"/><circle cx="80" cy="64" r="26"/><circle cx="122" cy="62" r="27"/><circle cx="100" cy="42" r="22"/></g><g fill="#FFD566"><circle cx="100" cy="92" r="26"/><circle cx="72" cy="78" r="11"/><circle cx="128" cy="76" r="12"/><circle cx="101" cy="52" r="10"/></g><path d="M36 104H164L148 232H52Z" fill="#FFFFFF"/><path d="M36 104H66L72 232H52ZM92 104H108L107 232H93ZM134 104H164L148 232H128Z" fill="#FF8FAB"/></svg></div>
+    <div style="background:#e3f1ee"><svg viewBox="0 0 200 240"><path d="M56 130H144L100 236Z" fill="#E8A951"/><path d="M56 130H144L137 147H63Z" fill="#D18F35"/><rect x="38" y="98" width="124" height="38" rx="19" fill="#FFFFFF"/><rect x="52" y="66" width="96" height="38" rx="19" fill="#FFF3F6"/><rect x="66" y="36" width="68" height="36" rx="18" fill="#FFFFFF"/><path d="M82 42C82 24 104 22 102 4C118 12 120 30 116 42Z" fill="#FFF3F6"/></svg></div>
+  </div>
+</div>
+</body>
+</html>

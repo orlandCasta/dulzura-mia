@@ -1,0 +1,119 @@
+---
+import { fotos } from '../data/contenido';
+import { negocio } from '../data/negocio';
+import Ilustracion from './ilustraciones/Ilustracion.astro';
+import Icono from './Icono.astro';
+
+const tonos = {
+  palomitas: 'var(--tono-palomitas)',
+  algodon: 'var(--tono-algodon)',
+  helado: 'var(--tono-helado)',
+};
+
+const instagram = negocio.redes.find((r) => r.nombre === 'Instagram');
+---
+
+<section id="galeria" class="contenedor seccion">
+  <div class="entrada">
+    <h2 class="titulo-seccion">Así se ven en tus fiestas</h2>
+    <p>
+      Fotos de eventos reales.{' '}
+      {
+        instagram?.url ? (
+          <a href={instagram.url} target="_blank" rel="noopener">
+            Ve más en Instagram <Icono nombre="flecha" tamano={18} />
+          </a>
+        ) : (
+          <span>Más en Instagram: {instagram?.usuario}</span>
+        )
+      }
+    </p>
+  </div>
+
+  <ul>
+    {
+      fotos.map((f) => (
+        <li style={`--fondo: ${tonos[f.maquina]}`}>
+          {f.src ? (
+            <img src={f.src} alt={f.alt} loading="lazy" decoding="async" />
+          ) : (
+            <figure class="muestra">
+              <Ilustracion maquina={f.maquina} class="ilus" />
+              <figcaption>{f.alt}</figcaption>
+            </figure>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .entrada a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--tinta);
+    text-underline-offset: 3px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  li {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--fondo);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .muestra {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .muestra :global(.ilus) {
+    width: 45%;
+    height: auto;
+  }
+
+  figcaption {
+    max-width: 24ch;
+    font-size: 14px;
+    color: var(--tinta-suave);
+  }
+
+  @media (max-width: 720px) {
+    li {
+      aspect-ratio: 4 / 5;
+    }
+
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    figcaption {
+      font-size: 13px;
+    }
+  }
+</style>

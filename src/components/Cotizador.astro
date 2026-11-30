@@ -1,0 +1,322 @@
+---
+import { maquinas } from '../data/maquinas';
+import { eventos } from '../data/contenido';
+import { negocio, enlaceWhatsApp, formatoPrecio } from '../data/negocio';
+import Icono from './Icono.astro';
+
+const mensajeInicial = `¡Hola, ${negocio.nombre}! Quiero cotizar [máquinas] para el [fecha]. ¿Tienen disponible?`;
+---
+
+<section id="cotizar" class="contenedor seccion" data-cotizador>
+  <div class="panel">
+    <form class="formulario" data-formulario novalidate>
+      <h2 class="titulo-seccion">Cotiza en un minuto</h2>
+
+      <fieldset class="estaciones">
+        <legend>¿Qué máquinas quieres?</legend>
+        <div class="opciones">
+          {
+            maquinas.map((m) => (
+              <label class="opcion">
+                <input type="checkbox" name="maquinas" value={m.id} />
+                <span class="caja" aria-hidden="true">
+                  <Icono nombre="check" tamano={16} />
+                </span>
+                <span>
+                  {m.nombre}
+                  <small>desde {formatoPrecio(m.precioDesde)}</small>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="campos">
+        <label>
+          <span>Fecha del evento</span>
+          <input type="date" name="fecha" required />
+        </label>
+        <label>
+          <span>Hora de inicio <span class="opcional">(opcional)</span></span>
+          <input type="time" name="hora" />
+        </label>
+        <label>
+          <span>Tipo de evento <span class="opcional">(opcional)</span></span>
+          <select name="tipo">
+            <option value="">Elige uno</option>
+            {eventos.map((e) => <option value={e}>{e}</option>)}
+            <option value="Otro">Otro</option>
+          </select>
+        </label>
+        <label>
+          <span>Invitados <span class="opcional">(opcional)</span></span>
+          <input type="number" name="invitados" min="1" inputmode="numeric" />
+        </label>
+        <label class="ancho">
+          <span>Colonia o municipio <span class="opcional">(opcional)</span></span>
+          <input type="text" name="lugar" autocomplete="address-level2" />
+        </label>
+      </div>
+    </form>
+
+    <div class="mensaje">
+      <div class="total">
+        <span class="total-titulo" id="titulo-total">Total estimado</span>
+        <strong class="total-cifra vacio" data-total aria-labelledby="titulo-total" aria-live="polite">{formatoPrecio(0)}</strong>
+        <span class="total-ahorro" data-ahorro hidden></span>
+        <small>Es precio desde. Lo confirmamos por WhatsApp según tu fecha y zona.</small>
+      </div>
+      <strong id="titulo-mensaje">Tu mensaje</strong>
+      <p class="burbuja" data-mensaje aria-labelledby="titulo-mensaje">{mensajeInicial}</p>
+      <a
+        class="btn btn-rosa enviar"
+        data-enviar
+        href={enlaceWhatsApp(mensajeInicial)}
+        target="_blank"
+        rel="noopener"
+        aria-disabled="true"
+        aria-describedby="falta"
+      >
+        <Icono nombre="chat" />
+        Enviar por WhatsApp
+      </a>
+      <p id="falta" class="falta" data-falta aria-live="polite">Elige al menos una máquina y la fecha para enviarlo.</p>
+      <p class="nota">
+        <Icono nombre="reloj" tamano={18} />
+        Horario de atención: {negocio.horarioAtencion}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/cotizacion';
+</script>
+
+<style>
+  .panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px 56px;
+    align-items: flex-start;
+    padding: clamp(24px, 4vw, 56px);
+    border-radius: var(--r-xl);
+    background: var(--bloque);
+  }
+
+  .formulario {
+    flex: 999 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+  }
+
+  .opcion {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 64px;
+    padding: 10px 14px;
+    border: 2px solid var(--blanco);
+    border-radius: 16px;
+    background: var(--blanco);
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .opcion input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .opcion small {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--tinta-suave);
+  }
+
+  .caja {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--borde);
+    border-radius: 8px;
+    color: transparent;
+  }
+
+  .opcion:has(input:checked) {
+    border-color: var(--tinta);
+  }
+
+  .opcion:has(input:checked) .caja {
+    border-color: var(--tinta);
+    background: var(--rosa);
+    color: var(--tinta);
+  }
+
+  .opcion:has(input:focus-visible) {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+  }
+
+  .campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .campos label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .campos .ancho {
+    grid-column: 1 / -1;
+  }
+
+  .opcional {
+    font-weight: 400;
+    color: var(--tinta-suave);
+  }
+
+  input:not([type='checkbox']),
+  select {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--borde);
+    border-radius: var(--r-sm);
+    background: var(--blanco);
+    font-weight: 400;
+    appearance: none;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231d1a1b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 44px;
+  }
+
+  .mensaje {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 18px 22px;
+    border-radius: 22px;
+    background: var(--blanco);
+  }
+
+  .total-titulo {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tinta-suave);
+  }
+
+  .total-cifra {
+    font-family: var(--font-titulo);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .total-cifra.vacio {
+    color: var(--tinta-suave);
+  }
+
+  .total-ahorro {
+    margin: 2px 0 4px;
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    background: var(--rosa-claro);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .total-ahorro[hidden] {
+    display: none;
+  }
+
+  .total small {
+    font-size: 14px;
+    color: var(--tinta-suave);
+  }
+
+  .burbuja {
+    padding: 20px 22px;
+    border-radius: 22px 22px 6px 22px;
+    background: var(--blanco);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .enviar {
+    min-height: 56px;
+  }
+
+  .enviar[aria-disabled='true'] {
+    background: #e9e3e6;
+    color: var(--tinta-suave);
+    cursor: not-allowed;
+  }
+
+  .falta {
+    color: var(--tinta-suave);
+  }
+
+  .falta[hidden] {
+    display: none;
+  }
+
+  .nota {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 15px;
+    color: var(--tinta-suave);
+  }
+
+  .nota :global(svg) {
+    flex: none;
+  }
+</style>

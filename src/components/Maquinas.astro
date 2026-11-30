@@ -1,0 +1,58 @@
+---
+import { maquinas, descuentoPorCantidad } from '../data/maquinas';
+import { formatoPrecio } from '../data/negocio';
+import MaquinaCard from './MaquinaCard.astro';
+
+const ahorroDos = descuentoPorCantidad[2] ?? 0;
+const ahorroTres = descuentoPorCantidad[3] ?? 0;
+const hayDescuento = ahorroDos > 0 || ahorroTres > 0;
+---
+
+<section id="maquinas" class="contenedor seccion" aria-labelledby="titulo-maquinas">
+  <h2 id="titulo-maquinas" class="sr-only">Nuestras máquinas</h2>
+  <div class="rejilla">
+    {maquinas.map((m) => <MaquinaCard maquina={m} />)}
+  </div>
+  {
+    hayDescuento && (
+      <div class="promo">
+        <p>
+          {ahorroTres > 0 && (
+            <span>
+              Renta las tres y ahorra <strong>{formatoPrecio(ahorroTres)}</strong>.
+            </span>
+          )}{' '}
+          {ahorroDos > 0 && (
+            <span>
+              Con dos, ahorras <strong>{formatoPrecio(ahorroDos)}</strong>.
+            </span>
+          )}
+        </p>
+        <a class="btn btn-oscuro btn-chico" href="#cotizar">
+          Calcular mi total
+        </a>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+  }
+
+  .promo {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-radius: var(--r-lg);
+    background: var(--rosa);
+    font-size: 18px;
+  }
+</style>

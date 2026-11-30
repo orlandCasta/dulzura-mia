@@ -1,0 +1,37 @@
+/* Dirección visual "C · Fresca" de Dulzura Mía.
+   Cambia aquí los colores, radios o tipografías y se actualiza toda la página. */
+:root {
+  /* Colores principales */
+  --rosa: #ff8fab;          /* rosa algodón: color de marca y botones principales */
+  --rosa-claro: #ffdfe7;    /* fondos suaves, algodón de azúcar */
+  --rosa-tenue: #fff3f6;
+  --tinta: #1d1a1b;         /* texto principal y botones oscuros */
+  --tinta-suave: #5a5255;   /* texto secundario */
+  --borde: #8e8589;         /* bordes de campos */
+  --linea: #f1ecee;         /* separadores finos */
+  --bloque: #f7f4f5;        /* tarjetas grises */
+  --blanco: #ffffff;
+
+  /* Tono de cada máquina */
+  --tono-palomitas: #ffefc2; /* mantequilla */
+  --tono-algodon: #ffdfe7;   /* rosa */
+  --tono-helado: #e3f1ee;    /* menta */
+  --amarillo: #ffd566;
+  --barquillo: #e8a951;
+  --barquillo-oscuro: #d18f35;
+
+  /* Tipografía */
+  --font-titulo: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-texto: 'Figtree Variable', system-ui, sans-serif;
+
+  /* Forma y espacio */
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+  --ancho: 1200px;
+  --gutter: 20px;
+  --espacio-seccion: clamp(64px, 9vw, 112px);
+  --alto-header: 72px;
+}

@@ -1,0 +1,67 @@
+---
+import { pasos } from '../data/contenido';
+---
+
+<section id="como-funciona" class="contenedor seccion">
+  <h2 class="titulo-seccion">Cómo funciona</h2>
+  <ol>
+    {
+      pasos.map((p, i) => (
+        <li>
+          <span class="numero" aria-hidden="true">
+            {i + 1}
+          </span>
+          <div>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  ol {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px 24px;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .numero {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-pill);
+    background: var(--rosa-claro);
+    font-family: var(--font-titulo);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-family: var(--font-texto);
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+
+  p {
+    margin-top: 4px;
+    color: var(--tinta-suave);
+  }
+</style>

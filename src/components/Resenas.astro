@@ -1,0 +1,80 @@
+---
+import { resenas } from '../data/contenido';
+---
+
+<section id="resenas" class="contenedor seccion" aria-labelledby="titulo-resenas">
+  <h2 id="titulo-resenas" class="titulo-seccion">Lo que dicen nuestros clientes</h2>
+  <ul>
+    {
+      resenas.map((r) => (
+        <li>
+          <figure>
+            <span class="comillas" aria-hidden="true">“</span>
+            <blockquote>
+              <p>{r.texto}</p>
+            </blockquote>
+            <figcaption>
+              <strong>{r.nombre}</strong>
+              <span>{r.evento}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  figure {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border-radius: var(--r-lg);
+    background: var(--bloque);
+  }
+
+  .comillas {
+    font-family: var(--font-titulo);
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 0.6;
+    height: 28px;
+    color: var(--rosa);
+  }
+
+  blockquote {
+    margin: 0;
+  }
+
+  blockquote p {
+    font-size: 19px;
+    line-height: 1.45;
+  }
+
+  figcaption {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  figcaption span {
+    color: var(--tinta-suave);
+  }
+</style>

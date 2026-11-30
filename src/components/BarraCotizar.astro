@@ -1,0 +1,51 @@
+---
+// Barra flotante inferior: resume cuántas máquinas lleva la persona y la lleva al cotizador.
+// Se oculta cuando el cotizador está en pantalla (ver scripts/cotizacion.ts).
+---
+
+<div class="barra" data-barra>
+  <span data-resumen aria-live="polite">Elige tus máquinas</span>
+  <a class="btn btn-rosa btn-chico" href="#cotizar">Cotizar</a>
+</div>
+
+<style>
+  .barra {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 30;
+    width: min(460px, calc(100% - 32px));
+    min-height: 64px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 24px;
+    border-radius: var(--r-xl);
+    background: var(--tinta);
+    color: var(--blanco);
+    font-weight: 500;
+    box-shadow: 0 18px 40px -18px rgb(29 26 27 / 0.55);
+    transform: translateX(-50%);
+    transition:
+      transform 0.3s,
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+
+  .barra.oculta {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 24px);
+  }
+
+  .barra .btn {
+    flex: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .barra {
+      transition: none;
+    }
+  }
+</style>
