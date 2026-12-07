@@ -1,5 +1,6 @@
 ---
 import { negocio, enlaceWhatsApp } from '../data/negocio';
+import Icono from './Icono.astro';
 
 const anio = new Date().getFullYear();
 const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
@@ -14,9 +15,8 @@ const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
           <h2>Contacto</h2>
           <ul>
             <li>
-              WhatsApp:{' '}
               <a href={enlaceContacto} target="_blank" rel="noopener">
-                {negocio.whatsappVisible}
+                Escríbenos por WhatsApp
               </a>
             </li>
             <li>{negocio.horarioAtencion}</li>
@@ -30,8 +30,11 @@ const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
               negocio.redes.map((r) => (
                 <li>
                   {r.url ? (
-                    <a href={r.url} target="_blank" rel="noopener">
-                      {r.nombre}
+                    <a class="red" href={r.url} target="_blank" rel="noopener" aria-label={`${r.nombre}: ${r.usuario}`}>
+                      <span class="icono-red">
+                        <Icono nombre="instagram" tamano={20} />
+                      </span>
+                      {r.usuario}
                     </a>
                   ) : (
                     <span>
@@ -46,7 +49,9 @@ const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
       </div>
     </div>
     <p class="legal">
-      {`© ${anio} ${negocio.nombre}.`} Aviso de privacidad y términos de renta: [PENDIENTE].
+      <span>{`© ${anio} ${negocio.nombre}.`}</span>
+      <a href="/aviso-de-privacidad">Aviso de privacidad</a>
+      <a href="/terminos">Términos de renta</a>
     </p>
   </div>
 </footer>
@@ -99,7 +104,26 @@ const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
     text-underline-offset: 3px;
   }
 
+  .red {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .icono-red {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--tinta);
+    color: var(--blanco);
+  }
+
   .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
     margin-top: 48px;
     padding-top: 20px;
     border-top: 1px solid rgb(29 26 27 / 0.12);

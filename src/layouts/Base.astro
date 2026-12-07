@@ -6,9 +6,12 @@ import { gruposEnPagina } from '../data/preguntas';
 interface Props {
   titulo?: string;
   descripcion?: string;
+  /** Agrega las preguntas frecuentes a los datos para Google (solo en la portada). */
+  conPreguntas?: boolean;
 }
 
 const {
+  conPreguntas = true,
   titulo = `${negocio.nombre} · Renta de palomitas, algodón de azúcar y helado para eventos`,
   descripcion = `${negocio.descripcion} Entrega, montaje e insumos incluidos. Cotiza por WhatsApp.`,
 } = Astro.props;
@@ -69,7 +72,7 @@ const preguntasLD = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(negocioLD)} />
-    <script type="application/ld+json" set:html={JSON.stringify(preguntasLD)} />
+    {conPreguntas && <script type="application/ld+json" set:html={JSON.stringify(preguntasLD)} />}
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>

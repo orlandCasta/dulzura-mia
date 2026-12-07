@@ -2,6 +2,7 @@
 // en la landing (y van en los datos para Google). Las demás quedan guardadas
 // para usarlas después o responder por WhatsApp.
 import { negocio } from './negocio';
+import { cobertura } from './contenido';
 import { resumenRendimiento } from './maquinas';
 
 export interface Pregunta {
@@ -90,7 +91,7 @@ export const grupos: GrupoPreguntas[] = [
     preguntas: [
       {
         pregunta: '¿A qué zonas llegan? ¿Cobran traslado?',
-        respuesta: `Llegamos sin costo a ${negocio.zona}. Fuera de esa zona el traslado cuesta desde $[PRECIO] según la distancia.`,
+        respuesta: `Llegamos sin costo extra a ${cobertura.sinCosto.join(', ')}. Fuera de esas zonas también vamos, con un costo extra de traslado.`,
         enPagina: true,
       },
       {

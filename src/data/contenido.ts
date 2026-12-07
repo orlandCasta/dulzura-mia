@@ -52,15 +52,32 @@ export const fotos: Foto[] = [
 
 /* ---------- Reseñas ---------- */
 
+// OJO: estas reseñas son de EJEMPLO para ver el diseño. Cámbialas por reseñas
+// reales de clientes (con su permiso) antes de publicar la página.
 export const resenas = [
-  { texto: '[Reseña real de un cliente sobre el servicio]', nombre: '[NOMBRE]', evento: 'Cumpleaños infantil' },
-  { texto: '[Reseña real de un cliente sobre el servicio]', nombre: '[NOMBRE]', evento: 'Boda' },
-  { texto: '[Reseña real de un cliente sobre el servicio]', nombre: '[NOMBRE]', evento: 'Posada de empresa' },
+  {
+    texto:
+      'Los niños no se despegaron del carrito de algodón en toda la fiesta. El muchacho que lo atendió fue súper paciente y hasta hizo los algodones del color del pastel.',
+    nombre: 'Mariana G.',
+    evento: 'Cumpleaños infantil',
+  },
+  {
+    texto:
+      'Rentamos las tres estaciones para la boda y fueron lo más comentado de la noche. Llegaron temprano, montaron todo sin que nos preocupáramos y se veían preciosas en las fotos.',
+    nombre: 'Daniela y Rodrigo',
+    evento: 'Boda',
+  },
+  {
+    texto:
+      'Contratamos palomitas y helado para la posada de la oficina. Todo muy limpio y puntual, y el helado se acabó antes que la comida. Ya los apartamos para el próximo año.',
+    nombre: 'Jorge L.',
+    evento: 'Posada de empresa',
+  },
 ];
 
 /* ---------- Zona de cobertura ---------- */
 
 export const cobertura = {
-  sinCosto: ['[MUNICIPIO O COLONIA]', '[MUNICIPIO O COLONIA]', '[MUNICIPIO O COLONIA]', '[MUNICIPIO O COLONIA]'],
-  fueraDeZona: 'Fuera de esta zona también vamos: el traslado cuesta desde $[PRECIO] según la distancia.',
+  sinCosto: ['Cuernavaca', 'Jiutepec', 'Temixco', 'Emiliano Zapata', 'Xochitepec'],
+  fueraDeZona: 'Fuera de estas zonas también vamos, con un costo extra de traslado.',
 };

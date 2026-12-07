@@ -54,8 +54,8 @@ const mensajeInicial = `¡Hola, ${negocio.nombre}! Quiero cotizar [máquinas] pa
           <input type="number" name="invitados" min="1" inputmode="numeric" />
         </label>
         <label class="ancho">
-          <span>Colonia o municipio <span class="opcional">(opcional)</span></span>
-          <input type="text" name="lugar" autocomplete="address-level2" />
+          <span>Colonia o municipio</span>
+          <input type="text" name="lugar" autocomplete="address-level2" required />
         </label>
       </div>
     </form>
@@ -81,10 +81,16 @@ const mensajeInicial = `¡Hola, ${negocio.nombre}! Quiero cotizar [máquinas] pa
         <Icono nombre="chat" />
         Enviar por WhatsApp
       </a>
-      <p id="falta" class="falta" data-falta aria-live="polite">Elige al menos una máquina y la fecha para enviarlo.</p>
+      <p id="falta" class="falta" data-falta aria-live="polite">Elige al menos una máquina, la fecha y tu colonia o municipio para enviarlo.</p>
+      <p class="privacidad">
+        Usamos tus datos solo para cotizar y organizar tu evento. <a href="/aviso-de-privacidad">Aviso de privacidad</a>
+      </p>
       <p class="nota">
         <Icono nombre="reloj" tamano={18} />
-        Horario de atención: {negocio.horarioAtencion}
+        <span>
+          <strong>Horario de atención</strong>
+          {negocio.horarioAtencion}
+        </span>
       </p>
     </div>
   </div>
@@ -308,15 +314,36 @@ const mensajeInicial = `¡Hola, ${negocio.nombre}! Quiero cotizar [máquinas] pa
     display: none;
   }
 
+  .privacidad {
+    font-size: 14px;
+    color: var(--tinta-suave);
+  }
+
+  .privacidad a {
+    color: var(--tinta);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
   .nota {
     display: flex;
-    gap: 8px;
-    align-items: center;
+    gap: 10px;
+    align-items: flex-start;
     font-size: 15px;
     color: var(--tinta-suave);
   }
 
   .nota :global(svg) {
     flex: none;
+    margin-top: 3px;
+  }
+
+  .nota span {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nota strong {
+    color: var(--tinta);
   }
 </style>

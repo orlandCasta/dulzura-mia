@@ -1,8 +1,18 @@
 ---
 import type { Maquina } from '../data/maquinas';
 import { formatoPrecio } from '../data/negocio';
-import Ilustracion from './ilustraciones/Ilustracion.astro';
+import { Image } from 'astro:assets';
 import Icono from './Icono.astro';
+import fotoPalomitas from '../assets/maquinas/palomitas.jpg';
+import fotoAlgodon from '../assets/maquinas/algodon.jpg';
+import fotoHelado from '../assets/maquinas/helado.jpg';
+
+// Fotos de cada carrito. Para cambiarlas, reemplaza los archivos en src/assets/maquinas/.
+const fotos = {
+  palomitas: { src: fotoPalomitas, alt: 'Carrito de palomitas con máquina encendida y bolsitas a rayas' },
+  algodon: { src: fotoAlgodon, alt: 'Carrito de algodón de azúcar con máquina y algodones rosas' },
+  helado: { src: fotoHelado, alt: 'Carrito de helado suave con máquina, conos y toppings' },
+};
 
 interface Props {
   maquina: Maquina;
@@ -13,7 +23,14 @@ const { id, nombre, tono, descripcion, sabores, incluye, precioDesde, rendimient
 ---
 
 <article class="maquina" data-maquina={id} style={`--tono: ${tono}`}>
-  <Ilustracion maquina={id} class="ilus" />
+  <Image
+    class="foto"
+    src={fotos[id].src}
+    alt={fotos[id].alt}
+    widths={[360, 540]}
+    sizes="(max-width: 700px) calc(100vw - 88px), 360px"
+    loading="lazy"
+  />
 
   <div class="cabeza">
     <h3>{nombre}</h3>
@@ -64,15 +81,13 @@ const { id, nombre, tono, descripcion, sabores, incluye, precioDesde, rendimient
     background: var(--tono);
   }
 
-  .maquina :global(.ilus) {
+  .foto {
     width: 100%;
-    height: 210px;
-  }
-
-  @media (max-width: 520px) {
-    .maquina :global(.ilus) {
-      height: 150px;
-    }
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 20px;
   }
 
   h3 {

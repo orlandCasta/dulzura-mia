@@ -32,14 +32,13 @@ Los precios pueden ser texto (`'[PRECIO]'`) o número (`1500`); con número se m
 
 Todo lo que está entre `[CORCHETES]` es un marcador:
 
-- **Contacto:** número de WhatsApp (`negocio.ts → whatsapp`, solo dígitos con lada, ej. `5215512345678`), número visible, Instagram, Facebook, TikTok, horario de atención.
-- **Zona:** ciudad, zona de servicio, municipios o colonias sin costo, costo de traslado fuera de zona.
+- **WhatsApp:** número del negocio en `negocio.ts → whatsapp` (52 + 10 dígitos). No se muestra escrito; solo lo usan los botones.
 - **Precios:** las máquinas ya tienen precio (palomitas y helado $3,000, algodón $2,000). Falta el descuento por rentar 2 o 3 (`maquinas.ts → descuentoPorCantidad`); en 0 no se muestra.
 - **Rendimiento:** cuántas salen por máquina (`maquinas.ts → rendimiento`; hoy son estimados: 150 palomitas, 100 algodones, 120 helados) El servicio dura máximo 3 horas (`negocio.ts → horasServicio`).
 - **Políticas:** anticipo, cuándo se liquida, formas de pago y factura, cancelación y cambio de fecha, qué pasa si una máquina falla.
 - **Logística:** medidas de cada estación, requisitos de luz, minutos de montaje y de enfriado del helado, si suben escaleras.
-- **Confianza:** 6 fotos reales (en `public/fotos/` y su ruta en `contenido.ts → fotos`) y 3 reseñas reales.
-- **Legal:** aviso de privacidad y términos de renta (en el pie de página).
+- **Confianza:** 6 fotos reales (en `public/fotos/` y su ruta en `contenido.ts → fotos`) y 3 reseñas reales (las que hay ahora son de ejemplo).
+- **Legal:** responsable, domicilio y correo (`negocio.ts`) para el aviso de privacidad; anticipo, pagos, cancelación, daños y fallas en `src/pages/terminos.astro`. Conviene que un abogado revise ambas páginas.
 - **Dominio:** cambia `site` en `astro.config.mjs` por el dominio real (lo usan el sitemap y la vista previa).
 
 ## Estructura

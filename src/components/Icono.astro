@@ -1,7 +1,7 @@
 ---
 // Íconos de trazo simples. Siempre decorativos: el texto de al lado da el significado.
 interface Props {
-  nombre: 'check' | 'flecha' | 'menu' | 'cerrar' | 'chat' | 'pin' | 'reloj' | 'estrella';
+  nombre: 'check' | 'flecha' | 'menu' | 'cerrar' | 'chat' | 'pin' | 'reloj' | 'estrella' | 'instagram';
   tamano?: number;
 }
 
@@ -21,6 +21,15 @@ const { nombre, tamano = 20 } = Astro.props;
   focusable="false"
 >
   {nombre === 'check' && <path d="M5 12.5l4.5 4.5L19 7.5" />}
+  {
+    nombre === 'instagram' && (
+      <>
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+      </>
+    )
+  }
   {nombre === 'flecha' && <path d="M5 12h14M13 6l6 6-6 6" />}
   {nombre === 'menu' && <path d="M4 7h16M4 12h16M4 17h16" />}
   {nombre === 'cerrar' && <path d="M6 6l12 12M18 6L6 18" />}

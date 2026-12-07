@@ -1,0 +1,78 @@
+---
+// Aviso de privacidad integral. Es una base: conviene que lo revise un abogado.
+// Los datos del responsable se editan en src/data/negocio.ts.
+import Legal from '../layouts/Legal.astro';
+import { negocio } from '../data/negocio';
+---
+
+<Legal
+  titulo="Aviso de privacidad"
+  descripcion={`Cómo ${negocio.nombre} usa y protege los datos personales de sus clientes.`}
+  actualizado="6 de diciembre de 2026"
+>
+  <p class="resumen">
+    <strong>En pocas palabras:</strong> solo te pedimos los datos necesarios para cotizar y organizar tu evento, no los
+    vendemos ni los compartimos, y puedes pedirnos en cualquier momento que los corrijamos o los borremos.
+  </p>
+
+  <h2>¿Quién es responsable de tus datos?</h2>
+  <p>
+    {negocio.responsable}, que opera con el nombre comercial {negocio.nombre}, con domicilio en {negocio.domicilio},
+    es responsable del uso y la protección de tus datos personales.
+  </p>
+
+  <h2>¿Qué datos usamos?</h2>
+  <p>Cuando cotizas o contratas con nosotros, podemos pedirte:</p>
+  <ul>
+    <li>Nombre y número de teléfono o WhatsApp.</li>
+    <li>Fecha, hora, tipo de evento y número aproximado de invitados.</li>
+    <li>Colonia o municipio y, si contratas, la dirección del evento.</li>
+    <li>Datos de pago o de facturación, solo si los necesitas.</li>
+  </ul>
+  <p>No pedimos datos personales sensibles.</p>
+
+  <h2>¿Para qué los usamos?</h2>
+  <p>Para lo necesario de tu servicio:</p>
+  <ul>
+    <li>Responder tu cotización y confirmar disponibilidad.</li>
+    <li>Apartar tu fecha, cobrar y, si la pides, emitir tu factura.</li>
+    <li>Organizar la entrega, el montaje y el servicio el día de tu evento.</li>
+    <li>Contactarte sobre tu reservación.</li>
+  </ul>
+  <p>
+    Además, y solo si no te opones, podemos mandarte por WhatsApp promociones o fechas especiales (por ejemplo, la
+    temporada de posadas). Si no quieres recibirlas, escríbenos y dejamos de enviarlas. Eso no afecta tu servicio.
+  </p>
+
+  <h2>¿Con quién los compartimos?</h2>
+  <p>
+    No vendemos, rentamos ni compartimos tus datos con otras empresas. Solo los daríamos a una autoridad que los pida
+    conforme a la ley.
+  </p>
+  <p>
+    Las cotizaciones se envían por WhatsApp, un servicio de Meta. Los mensajes que nos mandas por ahí también están sujetos
+    a las políticas de privacidad de WhatsApp.
+  </p>
+
+  <h2>Esta página web</h2>
+  <p>
+    El cotizador no guarda tus datos en ningún servidor: lo que escribes solo arma el mensaje de WhatsApp y se queda en tu
+    navegador mientras tienes la página abierta. Los datos nos llegan únicamente si tú decides enviar el mensaje. Esta
+    página no usa cookies de publicidad ni de rastreo.
+  </p>
+
+  <h2>Tus derechos</h2>
+  <p>
+    Tienes derecho a saber qué datos tenemos de ti (acceso), a corregirlos (rectificación), a pedir que los borremos
+    (cancelación) y a oponerte a que los usemos para algo (oposición). También puedes retirar tu consentimiento.
+  </p>
+  <p>
+    Para hacerlo, escríbenos a {negocio.correo} o por WhatsApp con tu nombre, lo que pides y
+    un medio para responderte. Te contestamos en un plazo máximo de 20 días hábiles.
+  </p>
+
+  <h2>Cambios a este aviso</h2>
+  <p>
+    Si cambiamos este aviso, publicaremos la nueva versión en esta misma página con su fecha de actualización.
+  </p>
+</Legal>

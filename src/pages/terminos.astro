@@ -1,0 +1,95 @@
+---
+// Términos de renta. Lo que está entre [CORCHETES] lo define el negocio.
+// Es una base: conviene que lo revise un abogado.
+import Legal from '../layouts/Legal.astro';
+import { negocio, formatoPrecio } from '../data/negocio';
+import { maquinas } from '../data/maquinas';
+import { cobertura } from '../data/contenido';
+
+const unir = new Intl.ListFormat('es', { type: 'conjunction' });
+const zonas = unir.format(cobertura.sinCosto);
+const horas = negocio.horasServicio;
+---
+
+<Legal
+  titulo="Términos de renta"
+  descripcion={`Condiciones para rentar las estaciones de ${negocio.nombre}.`}
+  actualizado="6 de diciembre de 2026"
+>
+  <p class="resumen">
+    <strong>En pocas palabras:</strong> te llevamos la estación con una persona que la atiende, la montamos, servimos hasta
+    {horas} horas y al final recogemos todo. Apartas tu fecha con un anticipo y tú solo pones el espacio y la luz.
+  </p>
+
+  <h2>1. Qué incluye la renta</h2>
+  <ul>
+    <li>La máquina en su carrito, con una persona de nuestro equipo que la atiende y sirve a tus invitados.</li>
+    <li>Los insumos y desechables para la cantidad contratada.</li>
+    <li>Entrega, montaje, limpieza del área de la estación y recolección del equipo.</li>
+  </ul>
+
+  <h2>2. Duración del servicio</h2>
+  <p>
+    El operador y las máquinas se quedan <strong>máximo {horas} horas</strong> de servicio. Ese tiempo empieza a la hora
+    acordada al reservar; el montaje previo no cuenta dentro de esas horas.
+  </p>
+  <p>
+    Si el evento se retrasa por causas ajenas a nosotros, el servicio termina a la hora que se acordó al reservar.
+  </p>
+
+  <h2>3. Precios y rendimiento</h2>
+  <p>Los precios de la página son precios "desde":</p>
+  <ul>
+    {maquinas.map((m) => <li>{m.nombre}: desde {formatoPrecio(m.precioDesde)}.</li>)}
+  </ul>
+  <p>
+    El precio final te lo confirmamos por WhatsApp antes de apartar, según la fecha, el lugar y lo que elijas. Las
+    cantidades que salen por máquina son aproximadas y pueden variar según el tamaño de las porciones.
+  </p>
+
+  <h2>4. Zona de servicio y traslado</h2>
+  <p>
+    El traslado no tiene costo extra en {zonas}. Fuera de estas zonas también vamos, con un costo extra de traslado que te
+    decimos al cotizar.
+  </p>
+
+  <h2>5. Cómo apartar y pagar</h2>
+  <ul>
+    <li>Tu fecha queda apartada al pagar un anticipo de [ANTICIPO].</li>
+    <li>El resto se liquida [CUÁNDO SE LIQUIDA].</li>
+    <li>Aceptamos [FORMAS DE PAGO]. [SÍ / NO] emitimos factura.</li>
+  </ul>
+
+  <h2>6. Cancelaciones y cambios de fecha</h2>
+  <p>[POLÍTICA DE CANCELACIÓN: con cuánta anticipación se puede cancelar y si el anticipo se devuelve o no].</p>
+  <p>[POLÍTICA DE CAMBIO DE FECHA: con cuánta anticipación y si depende de disponibilidad].</p>
+
+  <h2>7. Lo que necesitamos de ti</h2>
+  <ul>
+    <li>Un espacio plano para cada estación de aprox. [MEDIDAS].</li>
+    <li>
+      Un contacto de luz cerca de cada estación. La de helado suave necesita un contacto propio, sin compartirlo con otros
+      aparatos.
+    </li>
+    <li>Si el evento es al aire libre, techo o sombra para la estación. El algodón de azúcar no se puede hacer con lluvia ni viento fuerte.</li>
+    <li>Acceso para llegar con el carrito. Avísanos al cotizar si hay escaleras.</li>
+  </ul>
+  <p>
+    Si el día del evento no hay estas condiciones y no podemos servir de forma segura, [QUÉ PASA EN ESE CASO].
+  </p>
+
+  <h2>8. Cuidado del equipo</h2>
+  <p>
+    Solo nuestro operador maneja las máquinas. Si alguna se daña por mal uso de los invitados, el costo de reparación
+    [CÓMO SE COBRA].
+  </p>
+
+  <h2>9. Si una máquina falla</h2>
+  <p>[QUÉ HACEN: reemplazo, reembolso proporcional, etc.].</p>
+
+  <h2>10. Aceptación</h2>
+  <p>
+    Al pagar tu anticipo aceptas estos términos. Si tienes dudas, escríbenos por WhatsApp
+    ({negocio.horarioAtencion}).
+  </p>
+</Legal>

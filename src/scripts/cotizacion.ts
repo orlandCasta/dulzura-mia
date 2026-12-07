@@ -15,46 +15,16 @@ interface Estado {
 
 type Campo = 'fecha' | 'hora' | 'tipo' | 'invitados' | 'lugar';
 const CAMPOS: Campo[] = ['fecha', 'hora', 'tipo', 'invitados', 'lugar'];
-const CLAVE = 'dulzura-mia:cotizacion';
-const IDS = maquinas.map((m) => m.id);
 
-function estadoInicial(): Estado {
-  return {
-    activas: [],
-    fecha: '',
-    hora: '',
-    tipo: '',
-    invitados: '',
-    lugar: '',
-  };
+// Cada visita empieza sin máquinas elegidas ni datos llenos.
+let estado: Estado = { activas: [], fecha: '', hora: '', tipo: '', invitados: '', lugar: '' };
+
+// Borra lo que guardaban versiones anteriores de la página.
+try {
+  sessionStorage.removeItem('dulzura-mia:cotizacion');
+} catch {
+  // Sin almacenamiento: no hay nada que borrar.
 }
-
-function cargar(): Estado {
-  const base = estadoInicial();
-  try {
-    const guardado = JSON.parse(sessionStorage.getItem(CLAVE) ?? 'null');
-    if (!guardado || typeof guardado !== 'object') return base;
-    const activas = Array.isArray(guardado.activas)
-      ? guardado.activas.filter((id: unknown): id is MaquinaId => IDS.includes(id as MaquinaId))
-      : [];
-    const campos = Object.fromEntries(
-      CAMPOS.map((c) => [c, typeof guardado[c] === 'string' ? guardado[c] : '']),
-    ) as Pick<Estado, Campo>;
-    return { ...base, ...campos, activas };
-  } catch {
-    return base;
-  }
-}
-
-function guardar(e: Estado) {
-  try {
-    sessionStorage.setItem(CLAVE, JSON.stringify(e));
-  } catch {
-    // Sin almacenamiento (modo privado, etc.): la página funciona igual.
-  }
-}
-
-let estado = cargar();
 
 /* ---------- Texto del mensaje ---------- */
 
@@ -85,7 +55,7 @@ function armarMensaje(): string {
 
   const evento = [estado.tipo, estado.invitados && `${estado.invitados} invitados`].filter(Boolean);
   if (evento.length) lineas.push(`Evento: ${evento.join(', ')}`);
-  if (estado.lugar.trim()) lineas.push(`Lugar: ${estado.lugar.trim()}`);
+  lineas.push(`Lugar: ${estado.lugar.trim() || '[colonia o municipio]'}`);
 
   lineas.push('¿Tienen disponible?');
   return lineas.join('\n');
@@ -116,7 +86,7 @@ function textoSiCambia(el: HTMLElement | null, texto: string) {
 }
 
 function listo(): boolean {
-  return estado.activas.length > 0 && estado.fecha !== '';
+  return estado.activas.length > 0 && estado.fecha !== '' && estado.lugar.trim() !== '';
 }
 
 function pintar() {
@@ -147,7 +117,6 @@ function pintar() {
 
 function actualizar(cambios: Partial<Estado>) {
   estado = { ...estado, ...cambios };
-  guardar(estado);
   pintar();
 }
 
@@ -183,9 +152,10 @@ if (formulario) {
 botonEnviar?.addEventListener('click', (e) => {
   if (listo()) return;
   e.preventDefault();
-  const pendiente = estado.activas.length === 0
-    ? formulario?.querySelector<HTMLInputElement>('input[name="maquinas"]')
-    : (formulario?.elements.namedItem('fecha') as HTMLInputElement | null);
+  const pendiente =
+    estado.activas.length === 0
+      ? formulario?.querySelector<HTMLInputElement>('input[name="maquinas"]')
+      : (formulario?.elements.namedItem(estado.fecha === '' ? 'fecha' : 'lugar') as HTMLInputElement | null);
   pendiente?.focus();
 });
 

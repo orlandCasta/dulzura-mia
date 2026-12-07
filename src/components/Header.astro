@@ -3,23 +3,23 @@ import { negocio } from '../data/negocio';
 import Icono from './Icono.astro';
 
 const enlaces = [
-  { href: '#maquinas', texto: 'Máquinas' },
-  { href: '#incluye', texto: 'Qué incluye' },
-  { href: '#como-funciona', texto: 'Cómo funciona' },
-  { href: '#preguntas', texto: 'Preguntas' },
+  { href: '/#maquinas', texto: 'Máquinas' },
+  { href: '/#incluye', texto: 'Qué incluye' },
+  { href: '/#como-funciona', texto: 'Cómo funciona' },
+  { href: '/#preguntas', texto: 'Preguntas' },
 ];
 ---
 
 <header class="header">
   <div class="contenedor fila">
-    <a class="marca" href="#inicio">{negocio.marca}</a>
+    <a class="marca" href="/#inicio">{negocio.marca}</a>
 
     <nav class="nav-escritorio" aria-label="Principal">
       {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
     </nav>
 
     <div class="acciones">
-      <a class="btn btn-rosa btn-chico" href="#cotizar">Cotizar</a>
+      <a class="btn btn-rosa btn-chico" href="/#cotizar">Cotizar</a>
       <details class="menu-movil" data-menu>
         <summary>
           <span class="abrir"><Icono nombre="menu" tamano={24} /></span>

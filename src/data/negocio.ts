@@ -9,23 +9,25 @@ export const negocio = {
     'Renta de máquinas de palomitas, algodón de azúcar y helado suave con operador incluido para fiestas y eventos.',
 
   /**
-   * Número de WhatsApp con lada de país, solo dígitos. Ejemplo para México: '5215512345678'.
-   * Mientras esté vacío, el botón abre WhatsApp para elegir el contacto a mano.
+   * Número de WhatsApp con lada de país, solo dígitos: 52 + los 10 dígitos (ej. '527771234567').
+   * No se muestra escrito en la página; solo se usa en los botones de WhatsApp.
+   * Mientras esté vacío, los botones abren WhatsApp sin un contacto elegido.
    */
   whatsapp: '',
-  /** Cómo se muestra el número en la página, por ejemplo '55 1234 5678'. */
-  whatsappVisible: '[NÚMERO DE WHATSAPP]',
 
   redes: [
-    { nombre: 'Instagram', usuario: '[@USUARIO]', url: '' },
-    { nombre: 'Facebook', usuario: '[PÁGINA]', url: '' },
-    { nombre: 'TikTok', usuario: '[@USUARIO]', url: '' },
+    { nombre: 'Instagram', usuario: '@dulzuramiacuernavaca', url: 'https://www.instagram.com/dulzuramiacuernavaca/' },
   ],
 
-  ciudad: '[CIUDAD]',
-  zona: '[ZONA]',
-  /** Por ejemplo: 'lunes a sábado de 9:00 a 19:00'. */
-  horarioAtencion: '[HORARIO DE ATENCIÓN]',
+  /** Para el aviso de privacidad: quién responde por los datos de los clientes. */
+  responsable: '[NOMBRE COMPLETO O RAZÓN SOCIAL]',
+  domicilio: '[DOMICILIO PARA OÍR Y RECIBIR NOTIFICACIONES]',
+  correo: '[CORREO DE CONTACTO]',
+
+  ciudad: 'Cuernavaca',
+  zona: 'Cuernavaca y alrededores',
+  /** Usa \u00a0 (espacio que no se corta) dentro de "9 a. m." para que no se parta en dos renglones. */
+  horarioAtencion: 'Lunes a sábado, de 9\u00a0a.\u00a0m. a 5\u00a0p.\u00a0m.',
   /** Máximo de horas que el operador y las máquinas se quedan en el evento. */
   horasServicio: 3,
 
