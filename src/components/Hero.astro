@@ -6,15 +6,9 @@ const chips = ['Operador incluido', 'Entrega y montaje', 'Insumos incluidos', `S
 ---
 
 <section id="inicio" class="contenedor hero">
-  <div class="fila">
+  <div class="textos">
     <h1>Estaciones dulces para tus eventos</h1>
-    <div class="lado">
-      <p>Palomitas, algodón de azúcar y helado suave, con alguien de nuestro equipo que sirve por ti.</p>
-      <div class="botones">
-        <a class="btn btn-rosa" href="#cotizar">Revisar disponibilidad</a>
-        <a class="btn btn-contorno" href="#maquinas">Ver máquinas</a>
-      </div>
-    </div>
+    <p>Palomitas, algodón de azúcar y helado suave, con alguien de nuestro equipo que sirve por ti.</p>
   </div>
   <ul class="chips" aria-label="Lo que incluye cada renta">
     {
@@ -37,40 +31,23 @@ const chips = ['Operador incluido', 'Entrega y montaje', 'Insumos incluidos', `S
     gap: 32px;
   }
 
-  .fila {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 64px;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-
-  h1 {
-    flex: 999 1 320px;
-    min-width: 0;
-    font-size: clamp(44px, 6.8vw, 88px);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-  }
-
-  .lado {
-    flex: 1 1 300px;
-    min-width: 0;
-    max-width: 440px;
+  .textos {
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
 
-  .lado p {
-    font-size: 19px;
-    color: var(--tinta-suave);
+  h1 {
+    max-width: 14ch;
+    font-size: clamp(44px, 6.8vw, 88px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
   }
 
-  .botones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  .textos p {
+    max-width: 34ch;
+    font-size: clamp(19px, 2vw, 22px);
+    color: var(--tinta-suave);
   }
 
   .chips {
@@ -82,10 +59,6 @@ const chips = ['Operador incluido', 'Entrega y montaje', 'Insumos incluidos', `S
   }
 
   @media (max-width: 420px) {
-    .botones .btn {
-      flex: 1 1 100%;
-    }
-
     .chips {
       gap: 6px;
     }
