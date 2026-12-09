@@ -24,7 +24,7 @@ Todo el texto está en `src/data/`. No hace falta tocar los componentes para cam
 | `src/data/maquinas.ts`   | Las 3 máquinas: sabores, qué incluye, precio "desde" y cuántas salen aprox.   |
 | `src/data/contenido.ts`  | Qué incluye, tipos de evento, pasos, fotos, reseñas, zonas                        |
 | `src/data/preguntas.ts`  | Banco de preguntas frecuentes (`enPagina: true` = se muestra)                     |
-| `src/styles/tokens.css`  | Colores, tipografías y radios de la dirección visual "C · Fresca"                |
+| `src/styles/tokens.css`  | Colores (tinto, dorado, crema), tipografías y radios                               |
 
 Los precios pueden ser texto (`'[PRECIO]'`) o número (`1500`); con número se muestran como `$1,500`.
 

@@ -1,28 +1,34 @@
-/* Dirección visual "C · Fresca" de Dulzura Mía.
+/* Dirección visual "Tinto y dorado" de Dulzura Mía.
    Cambia aquí los colores, radios o tipografías y se actualiza toda la página. */
 :root {
   /* Colores principales */
-  --rosa: #ff8fab;          /* rosa algodón: color de marca y botones principales */
-  --rosa-claro: #ffdfe7;    /* fondos suaves, algodón de azúcar */
-  --rosa-tenue: #fff3f6;
-  --tinta: #1d1a1b;         /* texto principal y botones oscuros */
-  --tinta-suave: #5a5255;   /* texto secundario */
-  --borde: #8e8589;         /* bordes de campos */
-  --linea: #f1ecee;         /* separadores finos */
-  --bloque: #f7f4f5;        /* tarjetas grises */
-  --blanco: #ffffff;
+  --rosa: #7a1f3d;          /* tinto: color de marca y botones principales (el nombre se conserva) */
+  --vino: #7a1f3d;          /* tinto */
+  --vino-oscuro: #5b1229;   /* tinto profundo: pie de página, hover */
+  --oro: #c79a55;           /* dorado: detalles y filetes */
+  --oro-claro: #e9d3a6;     /* dorado claro: texto sobre tinto */
+  --rosa-claro: #f4d3d9;    /* rosa palo: fondos suaves */
+  --rosa-tenue: #fbeef0;
+  --crema: #fbf3ea;         /* fondo de la página */
+  --tinta: #3a1a23;         /* texto principal y botones oscuros */
+  --tinta-suave: #6e5a5f;   /* texto secundario */
+  --borde: #a88f80;         /* bordes de campos */
+  --linea: #ead8c6;         /* separadores finos */
+  --bloque: #f5e6d8;        /* tarjetas crema */
+  --blanco: #fffaf5;        /* superficies claras */
 
   /* Tono de cada máquina */
-  --tono-palomitas: #ffefc2; /* mantequilla */
-  --tono-algodon: #ffdfe7;   /* rosa */
-  --tono-helado: #e3f1ee;    /* menta */
+  --tono-palomitas: #f7e7c4; /* mantequilla */
+  --tono-algodon: #f6d9df;   /* rosa palo */
+  --tono-helado: #efe3d1;    /* vainilla */
   --amarillo: #ffd566;
   --barquillo: #e8a951;
   --barquillo-oscuro: #d18f35;
 
   /* Tipografía */
-  --font-titulo: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-texto: 'Figtree Variable', system-ui, sans-serif;
+  --font-logo: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-titulo: 'Playfair Display Variable', Georgia, serif;
+  --font-texto: 'Nunito Sans Variable', system-ui, sans-serif;
 
   /* Forma y espacio */
   --r-sm: 14px;

@@ -58,7 +58,8 @@ const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
 
 <style>
   .footer {
-    background: var(--rosa-claro);
+    background: var(--vino-oscuro);
+    color: var(--crema);
     padding: 64px 0 128px;
   }
 
@@ -71,11 +72,11 @@ const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
   }
 
   .marca {
-    font-family: var(--font-titulo);
-    font-weight: 700;
-    font-size: clamp(56px, 9vw, 120px);
-    line-height: 0.9;
-    letter-spacing: -0.045em;
+    font-family: var(--font-logo);
+    font-weight: 400;
+    font-size: clamp(64px, 10vw, 128px);
+    line-height: 1;
+    color: var(--oro-claro);
   }
 
   .columnas {
@@ -87,9 +88,11 @@ const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
   h2 {
     margin-bottom: 8px;
     font-family: var(--font-texto);
+    font-style: normal;
     font-size: 15px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    color: var(--oro-claro);
   }
 
   ul {
@@ -116,8 +119,8 @@ const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--tinta);
-    color: var(--blanco);
+    background: var(--crema);
+    color: var(--vino);
   }
 
   .legal {
@@ -126,8 +129,8 @@ const enlaceContacto = enlaceWhatsApp(`¡Hola, ${negocio.nombre}! `);
     gap: 6px 20px;
     margin-top: 48px;
     padding-top: 20px;
-    border-top: 1px solid rgb(29 26 27 / 0.12);
+    border-top: 1px solid rgb(233 211 166 / 0.3);
     font-size: 14px;
-    color: var(--tinta-suave);
+    color: var(--rosa-claro);
   }
 </style>
