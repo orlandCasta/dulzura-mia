@@ -14,6 +14,10 @@ import Icono from './Icono.astro';
           <Icono nombre="reloj" tamano={20} />
           <span>El operador y las máquinas se quedan <strong>máximo {negocio.horasServicio} horas</strong> en tu evento.</span>
         </p>
+        <p class="horas luz">
+          <Icono nombre="enchufe" tamano={20} />
+          <span>Solo necesitas un <strong>contacto de luz doméstica con buen voltaje</strong> cerca de cada máquina.</span>
+        </p>
       </div>
     </div>
     <ul class="tarjetas">
@@ -73,6 +77,10 @@ import Icono from './Icono.astro';
     color: var(--tinta);
     font-size: 16px;
     line-height: 1.4;
+  }
+
+  .destacado .luz {
+    background: var(--oro-claro);
   }
 
   .horas :global(svg) {

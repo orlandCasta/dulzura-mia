@@ -27,9 +27,17 @@ export const negocio = {
   ciudad: 'Cuernavaca',
   zona: 'Cuernavaca y alrededores',
   /** Usa \u00a0 (espacio que no se corta) dentro de "9 a. m." para que no se parta en dos renglones. */
-  horarioAtencion: 'Lunes a sábado, de 9\u00a0a.\u00a0m. a 5\u00a0p.\u00a0m.',
+  horarioAtencion: 'Lunes a viernes, de 9\u00a0a.\u00a0m. a 5\u00a0p.\u00a0m.',
   /** Máximo de horas que el operador y las máquinas se quedan en el evento. */
-  horasServicio: 3,
+  horasServicio: 2,
+
+  /**
+   * TEMPORAL: precios y cantidades ocultos mientras se definen.
+   * Cambia a true para volver a mostrarlos en las tarjetas, el cotizador, el mensaje
+   * de WhatsApp, las preguntas y los términos. Los valores se editan en `maquinas.ts`.
+   */
+  mostrarPrecios: false as boolean,
+  mostrarRendimiento: false as boolean,
 
   /** Franja de temporada arriba del encabezado. Cambia `activo` a false para ocultarla. */
   avisoTemporada: {

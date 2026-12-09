@@ -38,10 +38,20 @@ const horas = negocio.horasServicio;
   </p>
 
   <h2>3. Precios y rendimiento</h2>
-  <p>Los precios de la página son precios "desde":</p>
-  <ul>
-    {maquinas.map((m) => <li>{m.nombre}: desde {formatoPrecio(m.precioDesde)}.</li>)}
-  </ul>
+  {
+    negocio.mostrarPrecios && (
+      <>
+        <p>Los precios de la página son precios "desde":</p>
+        <ul>
+          {maquinas.map((m) => (
+            <li>
+              {m.nombre}: desde {formatoPrecio(m.precioDesde)}.
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
   <p>
     El precio final te lo confirmamos por WhatsApp antes de apartar, según la fecha, el lugar y lo que elijas. Las
     cantidades que salen por máquina son aproximadas y pueden variar según el tamaño de las porciones.
@@ -68,8 +78,8 @@ const horas = negocio.horasServicio;
   <ul>
     <li>Un espacio plano para cada estación de aprox. [MEDIDAS].</li>
     <li>
-      Un contacto de luz cerca de cada estación. La de helado suave necesita un contacto propio, sin compartirlo con otros
-      aparatos.
+      Un contacto de luz doméstica con buen voltaje cerca de cada estación. La de helado suave necesita un contacto propio,
+      sin compartirlo con otros aparatos. Si el voltaje es bajo o inestable, las máquinas pueden no funcionar bien.
     </li>
     <li>Si el evento es al aire libre, techo o sombra para la estación. El algodón de azúcar no se puede hacer con lluvia ni viento fuerte.</li>
     <li>Acceso para llegar con el carrito. Avísanos al cotizar si hay escaleras.</li>

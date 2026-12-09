@@ -1,11 +1,11 @@
 ---
 import { maquinas, descuentoPorCantidad } from '../data/maquinas';
-import { formatoPrecio } from '../data/negocio';
+import { formatoPrecio, negocio } from '../data/negocio';
 import MaquinaCard from './MaquinaCard.astro';
 
 const ahorroDos = descuentoPorCantidad[2] ?? 0;
 const ahorroTres = descuentoPorCantidad[3] ?? 0;
-const hayDescuento = ahorroDos > 0 || ahorroTres > 0;
+const hayDescuento = negocio.mostrarPrecios && (ahorroDos > 0 || ahorroTres > 0);
 ---
 
 <section id="maquinas" class="contenedor seccion" aria-labelledby="titulo-maquinas">

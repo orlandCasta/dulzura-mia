@@ -34,7 +34,7 @@ Todo lo que está entre `[CORCHETES]` es un marcador:
 
 - **WhatsApp:** número del negocio en `negocio.ts → whatsapp` (52 + 10 dígitos). No se muestra escrito; solo lo usan los botones.
 - **Precios:** las máquinas ya tienen precio (palomitas y helado $3,000, algodón $2,000). Falta el descuento por rentar 2 o 3 (`maquinas.ts → descuentoPorCantidad`); en 0 no se muestra.
-- **Rendimiento:** cuántas salen por máquina (`maquinas.ts → rendimiento`; hoy son estimados: 150 palomitas, 100 algodones, 120 helados) El servicio dura máximo 3 horas (`negocio.ts → horasServicio`).
+- **Rendimiento:** cuántas salen por máquina (`maquinas.ts → rendimiento`; hoy son estimados: 150 palomitas, 100 algodones, 120 helados). El servicio dura máximo 2 horas (`negocio.ts → horasServicio`).
 - **Políticas:** anticipo, cuándo se liquida, formas de pago y factura, cancelación y cambio de fecha, qué pasa si una máquina falla.
 - **Logística:** medidas de cada estación, requisitos de luz, minutos de montaje y de enfriado del helado, si suben escaleras.
 - **Confianza:** 6 fotos reales (en `public/fotos/` y su ruta en `contenido.ts → fotos`) y 3 reseñas reales (las que hay ahora son de ejemplo).

@@ -1,6 +1,6 @@
 ---
 import type { Maquina } from '../data/maquinas';
-import { formatoPrecio } from '../data/negocio';
+import { formatoPrecio, negocio } from '../data/negocio';
 import { Image } from 'astro:assets';
 import Icono from './Icono.astro';
 import fotoPalomitas from '../assets/maquinas/palomitas.jpg';
@@ -54,21 +54,29 @@ const { id, nombre, tono, descripcion, sabores, incluye, precioDesde, rendimient
     </ul>
   </div>
 
-  <dl class="datos">
-    <div>
-      <dt>Salen aprox.</dt>
-      <dd>
-        <strong>{rendimiento.cantidad}</strong>
-        <span>{rendimiento.unidad}</span>
-      </dd>
-    </div>
-    <div>
-      <dt>Renta desde</dt>
-      <dd>
-        <strong>{formatoPrecio(precioDesde)}</strong>
-      </dd>
-    </div>
-  </dl>
+  {
+    (negocio.mostrarRendimiento || negocio.mostrarPrecios) && (
+      <dl class="datos">
+        {negocio.mostrarRendimiento && (
+          <div>
+            <dt>Salen aprox.</dt>
+            <dd>
+              <strong>{rendimiento.cantidad}</strong>
+              <span>{rendimiento.unidad}</span>
+            </dd>
+          </div>
+        )}
+        {negocio.mostrarPrecios && (
+          <div>
+            <dt>Renta desde</dt>
+            <dd>
+              <strong>{formatoPrecio(precioDesde)}</strong>
+            </dd>
+          </div>
+        )}
+      </dl>
+    )
+  }
 </article>
 
 <style>

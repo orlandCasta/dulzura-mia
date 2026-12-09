@@ -24,7 +24,7 @@ const mensajeInicial = `¡Hola, ${negocio.nombre}! Quiero cotizar [máquinas] pa
                 </span>
                 <span>
                   {m.nombre}
-                  <small>desde {formatoPrecio(m.precioDesde)}</small>
+                  {negocio.mostrarPrecios && <small>desde {formatoPrecio(m.precioDesde)}</small>}
                 </span>
               </label>
             ))
@@ -49,38 +49,51 @@ const mensajeInicial = `¡Hola, ${negocio.nombre}! Quiero cotizar [máquinas] pa
             <option value="Otro">Otro</option>
           </select>
         </label>
-        <label>
-          <span>Invitados <span class="opcional">(opcional)</span></span>
-          <input type="number" name="invitados" min="1" inputmode="numeric" />
-        </label>
-        <label class="ancho">
-          <span>Colonia o municipio</span>
-          <input type="text" name="lugar" autocomplete="address-level2" required />
-        </label>
+        <div class="fila-lugar">
+          <label class="invitados">
+            <span>Invitados <span class="opcional">(opcional)</span></span>
+            <input type="number" name="invitados" min="1" inputmode="numeric" />
+          </label>
+          <label>
+            <span>Colonia o municipio</span>
+            <input type="text" name="lugar" autocomplete="address-level2" required />
+          </label>
+        </div>
       </div>
     </form>
 
     <div class="mensaje">
-      <div class="total">
-        <span class="total-titulo" id="titulo-total">Total estimado</span>
-        <strong class="total-cifra vacio" data-total aria-labelledby="titulo-total" aria-live="polite">{formatoPrecio(0)}</strong>
-        <span class="total-ahorro" data-ahorro hidden></span>
-        <small>Es precio desde. Lo confirmamos por WhatsApp según tu fecha y zona.</small>
-      </div>
-      <strong id="titulo-mensaje">Tu mensaje</strong>
+      {
+        negocio.mostrarPrecios && (
+          <div class="total">
+            <span class="total-titulo" id="titulo-total">Total estimado</span>
+            <strong class="total-cifra vacio" data-total aria-labelledby="titulo-total" aria-live="polite">
+              {formatoPrecio(0)}
+            </strong>
+            <span class="total-ahorro" data-ahorro hidden />
+            <small>Es precio desde. Lo confirmamos por WhatsApp según tu fecha y zona.</small>
+          </div>
+        )
+      }
+      <strong id="titulo-mensaje" class="sr-only">Tu mensaje</strong>
       <p class="burbuja" data-mensaje aria-labelledby="titulo-mensaje">{mensajeInicial}</p>
-      <a
-        class="btn btn-rosa enviar"
-        data-enviar
-        href={enlaceWhatsApp(mensajeInicial)}
-        target="_blank"
-        rel="noopener"
-        aria-disabled="true"
-        aria-describedby="falta"
-      >
-        <Icono nombre="chat" />
-        Enviar por WhatsApp
-      </a>
+      <div class="envio">
+        <span class="globo" data-aviso aria-hidden="true">
+          Primero llena tus datos. Te falta elegir al menos una máquina, la fecha y tu colonia o municipio.
+        </span>
+        <a
+          class="btn btn-rosa enviar"
+          data-enviar
+          href={enlaceWhatsApp(mensajeInicial)}
+          target="_blank"
+          rel="noopener"
+          aria-disabled="true"
+          aria-describedby="falta"
+        >
+          <Icono nombre="chat" />
+          Enviar por WhatsApp
+        </a>
+      </div>
       <p id="falta" class="falta" data-falta aria-live="polite">Elige al menos una máquina, la fecha y tu colonia o municipio para enviarlo.</p>
       <p class="privacidad">
         Usamos tus datos solo para cotizar y organizar tu evento. <a href="/aviso-de-privacidad">Aviso de privacidad</a>
@@ -206,8 +219,19 @@ const mensajeInicial = `¡Hola, ${negocio.nombre}! Quiero cotizar [máquinas] pa
     font-weight: 600;
   }
 
-  .campos .ancho {
+  .fila-lugar {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 16px;
+    align-items: end;
+  }
+
+  @media (max-width: 420px) {
+    .fila-lugar {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 12px;
+    }
   }
 
   .opcional {
@@ -307,7 +331,65 @@ const mensajeInicial = `¡Hola, ${negocio.nombre}! Quiero cotizar [máquinas] pa
   }
 
   .falta {
-    color: var(--tinta-suave);
+    font-weight: 700;
+    color: var(--tinta);
+  }
+
+  /* Aviso al pasar el cursor sobre el botón cuando aún faltan datos */
+  .envio {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .globo {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    z-index: 2;
+    width: max-content;
+    max-width: min(300px, 100%);
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--tinta);
+    color: var(--crema);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: pretty;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 6px);
+    transition:
+      opacity 0.15s,
+      transform 0.15s,
+      visibility 0.15s;
+  }
+
+  .globo::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    border: 7px solid transparent;
+    border-top-color: var(--tinta);
+    transform: translateX(-50%);
+  }
+
+  .envio:has(.enviar[aria-disabled='true']:focus-visible) .globo {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  @media (hover: hover) {
+    .envio:has(.enviar[aria-disabled='true']:hover) .globo {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
   }
 
   .falta[hidden] {

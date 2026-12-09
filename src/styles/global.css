@@ -45,6 +45,13 @@ h4 {
   text-wrap: balance;
 }
 
+/* Evita que la última palabra de un párrafo quede sola en un renglón. */
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
 p,
 ul,
 ol,

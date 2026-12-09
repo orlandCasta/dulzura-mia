@@ -28,8 +28,8 @@ export const maquinas: Maquina[] = [
     nombre: 'Palomitas',
     tono: 'var(--tono-palomitas)',
     descripcion: 'Recién hechas durante tu evento, servidas en bolsita o conito.',
-    sabores: ['Naturales', 'Mantequilla', 'Caramelo', 'Enchiladas con chamoy'],
-    incluye: ['Máquina tipo carrito', 'Maíz, aceite y sal', 'Bolsitas o conitos', 'Salsas y toppings'],
+    sabores: ['Mantequilla'],
+    incluye: ['Máquina tipo carrito', 'Maíz, aceite y sal', 'Bolsitas o conitos', 'Extra mantequilla'],
     precioDesde: 3000,
     rendimiento: { cantidad: 150, unidad: 'palomitas' }, // Estimado: cambiar por el real
   },

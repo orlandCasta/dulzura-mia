@@ -47,7 +47,7 @@ function armarMensaje(): string {
   const lineas = [`¡Hola, ${negocio.nombre}! Quiero cotizar:`];
   lineas.push(...(lista.length ? lista : ['• [máquinas]']));
   const total = totalEstimado(estado.activas);
-  if (lista.length && total) lineas.push(`Total estimado: desde ${formatoPrecio(total.total)}`);
+  if (negocio.mostrarPrecios && lista.length && total) lineas.push(`Total estimado: desde ${formatoPrecio(total.total)}`);
 
   const cuando = [estado.fecha ? fechaLarga(estado.fecha) : '[fecha]'];
   if (estado.hora) cuando.push(`a las ${estado.hora}`);
@@ -79,6 +79,7 @@ const textoResumen = document.querySelector<HTMLElement>('[data-resumen]');
 const seccionCotizar = document.querySelector<HTMLElement>('[data-cotizador]');
 const cifraTotal = document.querySelector<HTMLElement>('[data-total]');
 const avisoAhorro = document.querySelector<HTMLElement>('[data-ahorro]');
+const avisoEnvio = document.querySelector<HTMLElement>('[data-aviso]');
 
 /** Cambia el texto solo si es distinto, para no repetir avisos de lector de pantalla. */
 function textoSiCambia(el: HTMLElement | null, texto: string) {
@@ -87,6 +88,15 @@ function textoSiCambia(el: HTMLElement | null, texto: string) {
 
 function listo(): boolean {
   return estado.activas.length > 0 && estado.fecha !== '' && estado.lugar.trim() !== '';
+}
+
+/** Lo que aún falta llenar, para el aviso del botón de enviar. */
+function faltantes(): string[] {
+  const lista: string[] = [];
+  if (estado.activas.length === 0) lista.push('elegir al menos una máquina');
+  if (estado.fecha === '') lista.push('la fecha');
+  if (estado.lugar.trim() === '') lista.push('tu colonia o municipio');
+  return lista;
 }
 
 function pintar() {
@@ -112,6 +122,8 @@ function pintar() {
     botonEnviar.setAttribute('aria-disabled', String(!listo()));
   }
   if (avisoFalta) avisoFalta.hidden = listo();
+  const falta = faltantes();
+  if (falta.length) textoSiCambia(avisoEnvio, `Primero llena tus datos. Te falta ${unir.format(falta)}.`);
   if (textoResumen) textoResumen.textContent = resumen();
 }
 

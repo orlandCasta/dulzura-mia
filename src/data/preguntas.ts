@@ -44,7 +44,7 @@ export const grupos: GrupoPreguntas[] = [
       },
       {
         pregunta: '¿Hay descuento si rento las tres máquinas?',
-        respuesta: '[SÍ / NO Y DE CUÁNTO]. En el cotizador ves el total estimado de las máquinas que elijas.',
+        respuesta: '[SÍ / NO Y DE CUÁNTO].',
         enPagina: false,
       },
     ],
@@ -65,7 +65,9 @@ export const grupos: GrupoPreguntas[] = [
       },
       {
         pregunta: '¿Para cuántas personas alcanza?',
-        respuesta: `Por renta salen aproximadamente ${resumenRendimiento}. Si nos dices cuántos invitados tendrás, te decimos si alcanza.`,
+        respuesta: negocio.mostrarRendimiento
+          ? `Por renta salen aproximadamente ${resumenRendimiento}. Si nos dices cuántos invitados tendrás, te decimos si alcanza.`
+          : 'Depende de tu evento. Dinos en el cotizador cuántos invitados tendrás y te decimos por WhatsApp cuánto alcanza.',
         enPagina: true,
       },
       {
@@ -81,7 +83,7 @@ export const grupos: GrupoPreguntas[] = [
       },
       {
         pregunta: '¿El operador necesita algo de mi parte?',
-        respuesta: 'Solo un espacio para la estación cerca de un contacto de luz. Si hay estacionamiento cerca, nos ayuda mucho.',
+        respuesta: 'Solo un espacio para la estación cerca de un contacto de luz doméstica con buen voltaje. Si hay estacionamiento cerca, nos ayuda mucho.',
         enPagina: false,
       },
     ],
@@ -97,7 +99,7 @@ export const grupos: GrupoPreguntas[] = [
       {
         pregunta: '¿Qué espacio y conexión de luz necesitan?',
         respuesta:
-          'Cada estación ocupa aprox. [MEDIDAS] y necesita un contacto cercano. La de helado suave requiere un contacto propio, sin compartir con otros aparatos. [REQUISITOS DE LUZ].',
+          'Cada estación ocupa aprox. [MEDIDAS] y necesita cerca un contacto de luz doméstica con buen voltaje. La de helado suave requiere un contacto propio, sin compartir con otros aparatos.',
         enPagina: true,
       },
       {
